@@ -3,7 +3,7 @@ import SwiftUI
 public struct AccountView: View {
     @State private var viewModel = AccountViewModel()
 
-    public init() {}a
+    public init() {}
 
     public var body: some View {
         VStack(spacing: 16) {
