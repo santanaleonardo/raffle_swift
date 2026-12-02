@@ -1,36 +1,23 @@
 import SwiftUI
 
 public struct QuestionsView: View {
-    @State private var viewModel = QuestionsViewModel()
-
     public init() {}
 
     public var body: some View {
-        VStack(spacing: 16) {
-            if viewModel.isLoading {
-                ProgressView("Carregando...")
-            } else {
-                Text("Tela de Questions")
-                    .font(.title2)
-                    .bold()
-
-                if let error = viewModel.errorMessage {
-                    Text(error)
-                        .foregroundStyle(.red)
-                        .font(.caption)
+        List {
+            Section(header: Text("Dúvidas Frequentes")) {
+                DisclosureGroup("Como faço para reservar um bilhete?") {
+                    Text("Basta tocar em um bilhete disponível na grade e preencher seus dados de contato.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                DisclosureGroup("Como é feito o sorteio?") {
+                    Text("O sorteio é realizado de forma 100% segura e aleatória pelo sistema.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 }
             }
         }
-        .padding()
-        .navigationTitle("Questions")
-        .task {
-            await viewModel.loadData()
-        }
-    }
-}
-
-#Preview {
-    NavigationStack {
-        QuestionsView()
+        .navigationTitle("Ajuda / Dúvidas")
     }
 }

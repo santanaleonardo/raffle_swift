@@ -1,36 +1,26 @@
 import SwiftUI
 
 public struct SellerView: View {
-    @State private var viewModel = SellerViewModel()
+    @State private var sellerName = ""
+    @State private var sellerEmail = ""
 
     public init() {}
 
     public var body: some View {
-        VStack(spacing: 16) {
-            if viewModel.isLoading {
-                ProgressView("Carregando...")
-            } else {
-                Text("Tela de Seller")
-                    .font(.title2)
-                    .bold()
-
-                if let error = viewModel.errorMessage {
-                    Text(error)
-                        .foregroundStyle(.red)
-                        .font(.caption)
+        Form {
+            Section(header: Text("Adicionar Vendedor")) {
+                TextField("Nome", text: $sellerName)
+                TextField("E-mail", text: $sellerEmail)
+                    .keyboardType(.emailAddress)
+                Button("Cadastrar Vendedor") {
+                    print("Vendedor cadastrado")
                 }
             }
-        }
-        .padding()
-        .navigationTitle("Seller")
-        .task {
-            await viewModel.loadData()
-        }
-    }
-}
 
-#Preview {
-    NavigationStack {
-        SellerView()
+            Section(header: Text("Vendedores Cadastrados")) {
+                Text("Carlos Vendedor (carlos@email.com)")
+            }
+        }
+        .navigationTitle("Vendedores")
     }
 }

@@ -5,7 +5,7 @@ import SwiftData
 struct RaffleApp: App {
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            PreloadView()
         }
     }
 }

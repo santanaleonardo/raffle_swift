@@ -6,31 +6,24 @@ public struct PreloadView: View {
     public init() {}
 
     public var body: some View {
-        VStack(spacing: 16) {
-            if viewModel.isLoading {
-                ProgressView("Carregando...")
+        Group {
+            if viewModel.isReady {
+                HomeView()
             } else {
-                Text("Tela de Preload")
-                    .font(.title2)
-                    .bold()
-
-                if let error = viewModel.errorMessage {
-                    Text(error)
-                        .foregroundStyle(.red)
-                        .font(.caption)
+                VStack(spacing: 20) {
+                    Image(systemName: "ticket.fill")
+                        .font(.system(size: 80))
+                        .foregroundStyle(.blue)
+                    Text("Raffle")
+                        .font(.largeTitle)
+                        .bold()
+                    ProgressView()
+                        .padding()
+                }
+                .task {
+                    await viewModel.checkAuth()
                 }
             }
         }
-        .padding()
-        .navigationTitle("Preload")
-        .task {
-            await viewModel.loadData()
-        }
-    }
-}
-
-#Preview {
-    NavigationStack {
-        PreloadView()
     }
 }

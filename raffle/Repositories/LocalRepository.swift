@@ -4,48 +4,78 @@ import Foundation
 public class LocalRepository {
     public static let shared = LocalRepository()
 
-    private init() {}
+    private var raffles: [Raffle] = []
+    private var ticketsMap: [Int64: [Ticket]] = [:]
+    private var currentUser: User? = nil
 
-    // MARK: - User Operations
+    private init() {
+        loadInitialData()
+    }
+
+    private func loadInitialData() {
+        currentUser = User(cdUsu: 1, nome: "Organizador", email: "organizador@raffle.app", logged: true)
+        raffles = [
+            Raffle(
+                localId: 1,
+                cdCam: 101,
+                name: "Ação do iPhone 15 Pro",
+                amountNumbers: 100,
+                drawDate: "2026-12-25",
+                ticketPrice: 10.0,
+                pixKey: "pix@raffle.app",
+                drawnNumbers: 45,
+                sync: true,
+                stCam: 1,
+                description: "Rifa beneficente de fim de ano"
+            ),
+            Raffle(
+                localId: 2,
+                cdCam: 102,
+                name: "Rifa do Play Station 5",
+                amountNumbers: 500,
+                drawDate: "2026-12-31",
+                ticketPrice: 5.0,
+                pixKey: "ps5@raffle.app",
+                drawnNumbers: 120,
+                sync: false,
+                stCam: 1,
+                description: "Concorra a um PS5 novinho"
+            )
+        ]
+    }
+
     public func saveUser(_ user: User) {
-        UserDefaults.standard.set(user.cdUsu, forKey: "current_user_cd_usu")
-        UserDefaults.standard.set(user.nome, forKey: "current_user_name")
-        UserDefaults.standard.set(user.email, forKey: "current_user_email")
-        UserDefaults.standard.set(user.token, forKey: "current_user_token")
-        UserDefaults.standard.set(user.logged, forKey: "current_user_logged")
+        self.currentUser = user
+        UserDefaults.standard.set(user.cdUsu, forKey: "cd_usu")
+        UserDefaults.standard.set(user.nome, forKey: "nome")
+        UserDefaults.standard.set(user.email, forKey: "email")
+        UserDefaults.standard.set(user.token, forKey: "token")
     }
 
     public func getCurrentUser() -> User? {
-        let cdUsu = Int64(UserDefaults.standard.integer(forKey: "current_user_cd_usu"))
+        if let user = currentUser { return user }
+        let cdUsu = Int64(UserDefaults.standard.integer(forKey: "cd_usu"))
         guard cdUsu > 0 else { return nil }
-        let nome = UserDefaults.standard.string(forKey: "current_user_name") ?? ""
-        let email = UserDefaults.standard.string(forKey: "current_user_email") ?? ""
-        let token = UserDefaults.standard.string(forKey: "current_user_token") ?? ""
-        let logged = UserDefaults.standard.bool(forKey: "current_user_logged")
-        return User(cdUsu: cdUsu, nome: nome, email: email, token: token, logged: logged)
+        let nome = UserDefaults.standard.string(forKey: "nome") ?? ""
+        let email = UserDefaults.standard.string(forKey: "email") ?? ""
+        let token = UserDefaults.standard.string(forKey: "token") ?? ""
+        return User(cdUsu: cdUsu, nome: nome, email: email, token: token, logged: true)
     }
 
     public func clearUser() {
-        UserDefaults.standard.removeObject(forKey: "current_user_cd_usu")
-        UserDefaults.standard.removeObject(forKey: "current_user_name")
-        UserDefaults.standard.removeObject(forKey: "current_user_email")
-        UserDefaults.standard.removeObject(forKey: "current_user_token")
-        UserDefaults.standard.removeObject(forKey: "current_user_logged")
-    }
-
-    // MARK: - Local Cache Management
-    private var cachedRaffles: [Raffle] = []
-
-    public func saveRaffles(_ raffles: [Raffle]) {
-        self.cachedRaffles = raffles
+        self.currentUser = nil
+        UserDefaults.standard.removeObject(forKey: "cd_usu")
+        UserDefaults.standard.removeObject(forKey: "nome")
+        UserDefaults.standard.removeObject(forKey: "email")
+        UserDefaults.standard.removeObject(forKey: "token")
     }
 
     public func getRaffles() -> [Raffle] {
-        return cachedRaffles
+        return raffles
     }
 
     public func getRaffle(localId: Int64) -> Raffle? {
-        return cachedRaffles.first { /bin/bash.localId == localId || /bin/bash.cdCam == localId }
+        return raffles.first { $0.localId == localId || $0.cdCam == localId }
     }
 
     public func addRaffle(_ raffle: Raffle) {
@@ -53,10 +83,30 @@ public class LocalRepository {
         if newRaffle.localId == 0 {
             newRaffle.localId = Int64(Date().timeIntervalSince1970)
         }
-        cachedRaffles.append(newRaffle)
+        raffles.insert(newRaffle, at: 0)
+    }
+
+    public func updateRaffle(_ raffle: Raffle) {
+        if let index = raffles.firstIndex(where: { $0.localId == raffle.localId || $0.cdCam == raffle.cdCam }) {
+            raffles[index] = raffle
+        }
     }
 
     public func deleteRaffle(localId: Int64) {
-        cachedRaffles.removeAll { /bin/bash.localId == localId || /bin/bash.cdCam == localId }
+        raffles.removeAll { $0.localId == localId || $0.cdCam == localId }
+    }
+
+    public func getTickets(for raffleId: Int64) -> [Ticket] {
+        return ticketsMap[raffleId] ?? []
+    }
+
+    public func saveTicket(_ ticket: Ticket) {
+        var list = ticketsMap[ticket.raffleId] ?? []
+        if let index = list.firstIndex(where: { $0.ticketNumber == ticket.ticketNumber }) {
+            list[index] = ticket
+        } else {
+            list.append(ticket)
+        }
+        ticketsMap[ticket.raffleId] = list
     }
 }

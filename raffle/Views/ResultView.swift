@@ -1,36 +1,34 @@
 import SwiftUI
 
 public struct ResultView: View {
-    @State private var viewModel = ResultViewModel()
-
     public init() {}
 
     public var body: some View {
-        VStack(spacing: 16) {
-            if viewModel.isLoading {
-                ProgressView("Carregando...")
-            } else {
-                Text("Tela de Result")
-                    .font(.title2)
-                    .bold()
+        VStack(spacing: 20) {
+            Image(systemName: "trophy.fill")
+                .font(.system(size: 80))
+                .foregroundStyle(.yellow)
+                .padding()
 
-                if let error = viewModel.errorMessage {
-                    Text(error)
-                        .foregroundStyle(.red)
-                        .font(.caption)
+            Text("Sorteio Realizado!")
+                .font(.title)
+                .bold()
+
+            List {
+                Section(header: Text("Ganhadores Oficiais")) {
+                    HStack {
+                        Text("1º Prêmio").bold()
+                        Spacer()
+                        Text("Bilhete #45 - João Silva")
+                    }
+                    HStack {
+                        Text("2º Prêmio").bold()
+                        Spacer()
+                        Text("Bilhete #12 - Maria Santos")
+                    }
                 }
             }
         }
-        .padding()
-        .navigationTitle("Result")
-        .task {
-            await viewModel.loadData()
-        }
-    }
-}
-
-#Preview {
-    NavigationStack {
-        ResultView()
+        .navigationTitle("Resultado do Sorteio")
     }
 }
