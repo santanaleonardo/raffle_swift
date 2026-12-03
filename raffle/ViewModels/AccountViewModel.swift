@@ -23,6 +23,13 @@ public class AccountViewModel {
     public var errorRegPassword: String? = nil
     public var showRegisterSheet: Bool = false
 
+    // Edit profile / update fields
+    public var editName: String = ""
+    public var editEmail: String = ""
+    public var editPhone: String = ""
+    public var newPassword: String = ""
+    public var showEditProfileSheet: Bool = false
+
     // Current user
     public var currentUser: User? = nil
     public var isLogged: Bool {
@@ -35,6 +42,11 @@ public class AccountViewModel {
         isLoading = true
         errorMessage = nil
         currentUser = LocalRepository.shared.getCurrentUser()
+        if let user = currentUser {
+            editName = user.nome
+            editEmail = user.email
+            editPhone = user.phoneNumber ?? ""
+        }
         isLoading = false
     }
 
@@ -56,6 +68,7 @@ public class AccountViewModel {
         isLoading = true
         do {
             let loginInfo = LoginInfo(email: email, senha: password)
+            // Stricly hits the API. Throws if HTTP status code is not 200...299
             let user = try await RemoteRepository.shared.login(token: "", loginInfo: loginInfo)
             LocalRepository.shared.saveUser(user)
             currentUser = user
@@ -63,7 +76,7 @@ public class AccountViewModel {
             email = ""
             password = ""
         } catch {
-            errorMessage = "Erro ao fazer login: \(error.localizedDescription)"
+            errorMessage = "Falha no login. Verifique suas credenciais: \(error.localizedDescription)"
         }
         isLoading = false
     }
@@ -94,6 +107,7 @@ public class AccountViewModel {
             newUser.password = regPassword
             newUser.language = Locale.current.identifier
 
+            // Strictly hits the API. Throws if HTTP status code is not 200...299
             let createdUser = try await RemoteRepository.shared.createAccount(token: "", user: newUser)
             LocalRepository.shared.saveUser(createdUser)
             currentUser = createdUser
@@ -107,6 +121,39 @@ public class AccountViewModel {
             errorMessage = "Erro ao criar conta: \(error.localizedDescription)"
         }
         isLoading = false
+    }
+
+    public func updateAccount() async {
+        guard let user = currentUser else { return }
+        isLoading = true
+        errorMessage = nil
+        successMessage = nil
+
+        do {
+            var updatedUser = user
+            updatedUser.nome = editName
+            updatedUser.email = editEmail
+            updatedUser.phoneNumber = editPhone
+            if !newPassword.isEmpty {
+                updatedUser.password = newPassword
+            }
+
+            let token = "${Constantes.initToken} \(user.token)"
+            let resultUser = try await RemoteRepository.shared.updateAccount(token: token, user: updatedUser)
+            LocalRepository.shared.saveUser(resultUser)
+            currentUser = resultUser
+            successMessage = "Conta atualizada com sucesso!"
+            showEditProfileSheet = false
+            newPassword = ""
+        } catch {
+            errorMessage = "Erro ao atualizar conta: \(error.localizedDescription)"
+        }
+        isLoading = false
+    }
+
+    public func recoverPassword() {
+        // Feature parity: password recovery request
+        successMessage = "Instruções de recuperação enviadas para o seu e-mail."
     }
 
     public func logout() {

@@ -36,6 +36,15 @@ public struct AccountView: View {
                                 }
                             }
                             .padding(.vertical, 8)
+
+                            Button {
+                                viewModel.editName = user.nome
+                                viewModel.editEmail = user.email
+                                viewModel.editPhone = user.phoneNumber ?? ""
+                                viewModel.showEditProfileSheet = true
+                            } label: {
+                                Label("Editar Perfil", systemImage: "pencil")
+                            }
                         }
 
                         Section("Opções") {
@@ -128,6 +137,14 @@ public struct AccountView: View {
                                         .foregroundStyle(.blue)
                                 }
                                 .padding(.top, 8)
+
+                                Button {
+                                    viewModel.recoverPassword()
+                                } label: {
+                                    Text("Esqueceu a senha?")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
                             .padding(.horizontal, 24)
                         }
@@ -148,6 +165,11 @@ public struct AccountView: View {
             .sheet(isPresented: $viewModel.showRegisterSheet) {
                 NavigationStack {
                     RegisterView(viewModel: viewModel)
+                }
+            }
+            .sheet(isPresented: $viewModel.showEditProfileSheet) {
+                NavigationStack {
+                    EditProfileView(viewModel: viewModel)
                 }
             }
             .task {
@@ -199,6 +221,46 @@ struct RegisterView: View {
             }
         }
         .navigationTitle("Criar Conta")
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancelar") {
+                    dismiss()
+                }
+            }
+        }
+    }
+}
+
+struct EditProfileView: View {
+    @Bindable var viewModel: AccountViewModel
+    @Environment(\.dismiss) var dismiss
+
+    var body: some View {
+        Form {
+            Section("Atualizar Dados") {
+                TextField("Nome", text: $viewModel.editName)
+                TextField("E-mail", text: $viewModel.editEmail)
+                    .keyboardType(.emailAddress)
+                    .autocapitalization(.none)
+                TextField("Telefone", text: $viewModel.editPhone)
+                    .keyboardType(.phonePad)
+                SecureField("Nova Senha (opcional)", text: $viewModel.newPassword)
+            }
+
+            Section {
+                Button {
+                    Task {
+                        await viewModel.updateAccount()
+                    }
+                } label: {
+                    Text("Salvar Alterações")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 4)
+                }
+            }
+        }
+        .navigationTitle("Editar Perfil")
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancelar") {
