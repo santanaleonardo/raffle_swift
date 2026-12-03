@@ -2,9 +2,9 @@ import SwiftUI
 
 public struct PreloadView: View {
     @State private var viewModel = PreloadViewModel()
-    var onFinishedLoading: () -> Void
+    var onFinishedLoading: (() -> Void)?
 
-    public init(onFinishedLoading: @escaping () -> Void) {
+    public init(onFinishedLoading: (() -> Void)? = nil) {
         self.onFinishedLoading = onFinishedLoading
     }
 
@@ -33,7 +33,7 @@ public struct PreloadView: View {
         }
         .onAppear {
             viewModel.initializeApp {
-                onFinishedLoading()
+                onFinishedLoading?()
             }
         }
     }
