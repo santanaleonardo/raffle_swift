@@ -15,7 +15,7 @@ public struct HomeView: View {
                 VStack(spacing: 0) {
                     if viewModel.isLoading {
                         Spacer()
-                        ProgressView("Carregando rifas...")
+                        ProgressView("Loading raffles...")
                         Spacer()
                     } else if viewModel.raffles.isEmpty {
                         Spacer()
@@ -23,10 +23,10 @@ public struct HomeView: View {
                             Image(systemName: "ticket.fill")
                                 .font(.system(size: 60))
                                 .foregroundStyle(.gray.opacity(0.5))
-                            Text("Nenhuma rifa encontrada")
+                            Text("No raffles found")
                                 .font(.headline)
                                 .foregroundStyle(.secondary)
-                            Text("Toque no botão + para criar sua primeira rifa.")
+                            Text("Tap the + button to create your first raffle.")
                                 .font(.subheadline)
                                 .foregroundStyle(.tertiary)
                                 .multilineTextAlignment(.center)
@@ -106,7 +106,7 @@ struct RaffleCardRow: View {
             }
 
             HStack {
-                Label("\(raffle.amountNumbers) bilhetes", systemImage: "number")
+                Label("\(raffle.amountNumbers) tickets", systemImage: "number")
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
@@ -126,7 +126,7 @@ struct StatusBadge: View {
     let stCam: Int
 
     var body: some View {
-        Text(stCam == 1 ? "Ativa" : "Finalizada")
+        Text(stCam == 1 ? "Active" : "Finished")
             .font(.caption2)
             .bold()
             .padding(.horizontal, 8)

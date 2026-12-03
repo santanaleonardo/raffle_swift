@@ -12,7 +12,7 @@ public struct AccountView: View {
         NavigationStack {
             ZStack {
                 if viewModel.isLoading {
-                    ProgressView("Carregando...")
+                    ProgressView("Loading...")
                 } else if let user = viewModel.currentUser, user.isLogged {
                     // Logged In Profile View
                     List {
@@ -43,20 +43,20 @@ public struct AccountView: View {
                                 viewModel.editPhone = user.phoneNumber ?? ""
                                 viewModel.showEditProfileSheet = true
                             } label: {
-                                Label("Editar Perfil", systemImage: "pencil")
+                                Label("Edit Profile", systemImage: "pencil")
                             }
                         }
 
-                        Section("Opções") {
+                        Section("Options") {
                             Button {
                                 // Action / Navigation
                             } label: {
-                                Label("Minhas Rifas", systemImage: "ticket")
+                                Label("My Raffles", systemImage: "ticket")
                             }
                             Button {
                                 // Action / Navigation
                             } label: {
-                                Label("Configurações", systemImage: "gear")
+                                Label("Settings", systemImage: "gear")
                             }
                         }
 
@@ -64,7 +64,7 @@ public struct AccountView: View {
                             Button(role: .destructive) {
                                 viewModel.logout()
                             } label: {
-                                Label("Sair da Conta", systemImage: "arrow.right.square")
+                                Label("Log Out", systemImage: "arrow.right.square")
                             }
                         }
                     }
@@ -77,12 +77,12 @@ public struct AccountView: View {
                                 .foregroundStyle(.blue)
                                 .padding(.top, 40)
 
-                            Text("Bem-vindo ao Raffle")
+                            Text("Welcome to Raffle")
                                 .font(.title2)
                                 .bold()
 
                             VStack(spacing: 16) {
-                                TextField("E-mail", text: $viewModel.email)
+                                TextField("Email", text: $viewModel.email)
                                     .keyboardType(.emailAddress)
                                     .autocapitalization(.none)
                                     .padding()
@@ -92,7 +92,7 @@ public struct AccountView: View {
                                     Text(err).font(.caption).foregroundStyle(.red)
                                 }
 
-                                SecureField("Senha", text: $viewModel.password)
+                                SecureField("Password", text: $viewModel.password)
                                     .padding()
                                     .background(Color(.systemGray6))
                                     .cornerRadius(10)
@@ -119,7 +119,7 @@ public struct AccountView: View {
                                         await viewModel.login()
                                     }
                                 } label: {
-                                    Text("Entrar")
+                                    Text("Log In")
                                         .font(.headline)
                                         .frame(maxWidth: .infinity)
                                         .padding()
@@ -132,7 +132,7 @@ public struct AccountView: View {
                                 Button {
                                     viewModel.showRegisterSheet = true
                                 } label: {
-                                    Text("Não tem uma conta? **Cadastre-se**")
+                                    Text("Don't have an account? **Sign Up**")
                                         .font(.subheadline)
                                         .foregroundStyle(.blue)
                                 }
@@ -141,7 +141,7 @@ public struct AccountView: View {
                                 Button {
                                     viewModel.recoverPassword()
                                 } label: {
-                                    Text("Esqueceu a senha?")
+                                    Text("Forgot password?")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
@@ -151,7 +151,7 @@ public struct AccountView: View {
                     }
                 }
             }
-            .navigationTitle("Minha Conta")
+            .navigationTitle("My Account")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
@@ -185,25 +185,25 @@ struct RegisterView: View {
 
     var body: some View {
         Form {
-            Section("Informações Pessoais") {
-                TextField("Nome Completo", text: $viewModel.name)
+            Section("Personal Information") {
+                TextField("Full Name", text: $viewModel.name)
                 if let err = viewModel.errorName {
                     Text(err).font(.caption).foregroundStyle(.red)
                 }
 
-                TextField("E-mail", text: $viewModel.regEmail)
+                TextField("Email", text: $viewModel.regEmail)
                     .keyboardType(.emailAddress)
                     .autocapitalization(.none)
                 if let err = viewModel.errorRegEmail {
                     Text(err).font(.caption).foregroundStyle(.red)
                 }
 
-                SecureField("Senha (mín. 6 caracteres)", text: $viewModel.regPassword)
+                SecureField("Password (min. 6 characters)", text: $viewModel.regPassword)
                 if let err = viewModel.errorRegPassword {
                     Text(err).font(.caption).foregroundStyle(.red)
                 }
 
-                TextField("Telefone / WhatsApp", text: $viewModel.phoneNumber)
+                TextField("Phone / WhatsApp", text: $viewModel.phoneNumber)
                     .keyboardType(.phonePad)
             }
 
@@ -213,17 +213,17 @@ struct RegisterView: View {
                         await viewModel.createAccount()
                     }
                 } label: {
-                    Text("Criar Conta")
+                    Text("Create Account")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 4)
                 }
             }
         }
-        .navigationTitle("Criar Conta")
+        .navigationTitle("Create Account")
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancelar") {
+                Button("Cancel") {
                     dismiss()
                 }
             }
@@ -237,14 +237,14 @@ struct EditProfileView: View {
 
     var body: some View {
         Form {
-            Section("Atualizar Dados") {
-                TextField("Nome", text: $viewModel.editName)
-                TextField("E-mail", text: $viewModel.editEmail)
+            Section("Update Details") {
+                TextField("Name", text: $viewModel.editName)
+                TextField("Email", text: $viewModel.editEmail)
                     .keyboardType(.emailAddress)
                     .autocapitalization(.none)
-                TextField("Telefone", text: $viewModel.editPhone)
+                TextField("Phone", text: $viewModel.editPhone)
                     .keyboardType(.phonePad)
-                SecureField("Nova Senha (opcional)", text: $viewModel.newPassword)
+                SecureField("New Password (optional)", text: $viewModel.newPassword)
             }
 
             Section {
@@ -253,17 +253,17 @@ struct EditProfileView: View {
                         await viewModel.updateAccount()
                     }
                 } label: {
-                    Text("Salvar Alterações")
+                    Text("Save Changes")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 4)
                 }
             }
         }
-        .navigationTitle("Editar Perfil")
+        .navigationTitle("Edit Profile")
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancelar") {
+                Button("Cancel") {
                     dismiss()
                 }
             }

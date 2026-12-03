@@ -86,7 +86,7 @@ struct DrawerContentView: View {
                     HStack(spacing: 16) {
                         Image(systemName: "house.fill")
                             .font(.title3)
-                        Text("Início")
+                        Text("Home")
                             .font(.headline)
                         Spacer()
                     }
@@ -105,7 +105,7 @@ struct DrawerContentView: View {
                     HStack(spacing: 16) {
                         Image(systemName: "person.circle.fill")
                             .font(.title3)
-                        Text("Minha Conta")
+                        Text("My Account")
                             .font(.headline)
                         Spacer()
                     }
