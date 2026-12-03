@@ -167,6 +167,21 @@ public struct RaffleView: View {
     }
 }
 
+struct StatusBadge: View {
+    let stCam: Int
+
+    var body: some View {
+        Text(stCam == 1 ? "Active" : "Finished")
+            .font(.caption2)
+            .bold()
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(stCam == 1 ? Color.blue.opacity(0.15) : Color.gray.opacity(0.15))
+            .foregroundStyle(stCam == 1 ? Color.blue : Color.gray)
+            .clipShape(Capsule())
+    }
+}
+
 struct TicketGridCell: View {
     let ticket: Ticket
     let isSelected: Bool

@@ -4,8 +4,11 @@ public struct HomeView: View {
     @State private var viewModel = HomeViewModel()
     @State private var showCreateRaffle = false
     @State private var selectedRaffleForDetail: Raffle? = nil
+    var openDrawer: (() -> Void)? = nil
 
-    public init() {}
+    public init(openDrawer: (() -> Void)? = nil) {
+        self.openDrawer = openDrawer
+    }
 
     public var body: some View {
         NavigationStack {
@@ -31,21 +34,23 @@ public struct HomeView: View {
                                             .font(.headline)
                                             .foregroundColor(.primary)
                                         Spacer()
-                                        Text("$\(raffle.ticketPrice)")
+                                        Text(String(format: "$%.2f", raffle.ticketPrice))
                                             .font(.subheadline)
                                             .bold()
                                             .foregroundColor(.accentColor)
                                     }
-                                    if !raffle.description.isEmpty {
-                                        Text(raffle.description)
+                                    if let desc = raffle.description, !desc.isEmpty {
+                                        Text(desc)
                                             .font(.subheadline)
                                             .foregroundColor(.secondary)
                                             .lineLimit(2)
                                     }
                                     HStack {
-                                        Label("Draw: \(raffle.drawDate)", systemImage: "calendar")
-                                            .font(.caption)
-                                            .foregroundColor(.secondary)
+                                        if let date = raffle.drawDate, !date.isEmpty {
+                                            Label("Draw: \(date)", systemImage: "calendar")
+                                                .font(.caption)
+                                                .foregroundColor(.secondary)
+                                        }
                                         Spacer()
                                         Text("\(raffle.amountNumbers) numbers")
                                             .font(.caption)
@@ -69,6 +74,14 @@ public struct HomeView: View {
             }
             .navigationTitle("My Raffles")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        openDrawer?()
+                    } label: {
+                        Image(systemName: "line.3.horizontal")
+                            .font(.title3)
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         showCreateRaffle = true
@@ -85,7 +98,7 @@ public struct HomeView: View {
             .sheet(item: $selectedRaffleForDetail, onDismiss: {
                 Task { await viewModel.loadData() }
             }) { raffle in
-                RaffleView()
+                RaffleView(raffle: raffle)
             }
             .task {
                 await viewModel.loadData()
