@@ -3,69 +3,73 @@ import SwiftUI
 public struct HomeView: View {
     @State private var viewModel = HomeViewModel()
     @State private var showCreateRaffle = false
+    var openDrawer: (() -> Void)? = nil
 
-    public init() {}
+    public init(openDrawer: (() -> Void)? = nil) {
+        self.openDrawer = openDrawer
+    }
 
     public var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                Picker("Filtro", selection: $viewModel.selectedFilterIndex) {
-                    Text("Todas").tag(0)
-                    Text("Ativas").tag(1)
-                    Text("Finalizadas").tag(2)
-                }
-                .pickerStyle(.segmented)
-                .padding()
-
-                if viewModel.isLoading {
-                    Spacer()
-                    ProgressView("Carregando rifas...")
-                    Spacer()
-                } else if viewModel.filteredRaffles.isEmpty {
-                    Spacer()
-                    VStack(spacing: 12) {
-                        Image(systemName: "ticket.fill")
-                            .font(.system(size: 60))
-                            .foregroundStyle(.gray.opacity(0.5))
-                        Text("Nenhuma rifa encontrada")
-                            .font(.headline)
-                            .foregroundStyle(.secondary)
-                        Text("Toque no botão + para criar sua primeira rifa.")
-                            .font(.subheadline)
-                            .foregroundStyle(.tertiary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
-                    }
-                    Spacer()
-                } else {
-                    List {
-                        ForEach(viewModel.filteredRaffles) { raffle in
-                            NavigationLink(destination: RaffleView()) {
-                                RaffleCardRow(raffle: raffle)
+            ZStack(alignment: .bottomTrailing) {
+                VStack(spacing: 0) {
+                    if viewModel.isLoading {
+                        Spacer()
+                        ProgressView("Carregando rifas...")
+                        Spacer()
+                    } else if viewModel.raffles.isEmpty {
+                        Spacer()
+                        VStack(spacing: 12) {
+                            Image(systemName: "ticket.fill")
+                                .font(.system(size: 60))
+                                .foregroundStyle(.gray.opacity(0.5))
+                            Text("Nenhuma rifa encontrada")
+                                .font(.headline)
+                                .foregroundStyle(.secondary)
+                            Text("Toque no botão + para criar sua primeira rifa.")
+                                .font(.subheadline)
+                                .foregroundStyle(.tertiary)
+                                .multilineTextAlignment(.center)
+                                .padding(.horizontal)
+                        }
+                        Spacer()
+                    } else {
+                        List {
+                            ForEach(viewModel.raffles) { raffle in
+                                NavigationLink(destination: RaffleView()) {
+                                    RaffleCardRow(raffle: raffle)
+                                }
                             }
                         }
-                    }
-                    .listStyle(.insetGrouped)
-                    .refreshable {
-                        await viewModel.loadRaffles()
+                        .listStyle(.insetGrouped)
+                        .refreshable {
+                            await viewModel.loadRaffles()
+                        }
                     }
                 }
+
+                // Floating Action Button (+)
+                Button {
+                    showCreateRaffle = true
+                } label: {
+                    Image(systemName: "plus")
+                        .font(.title.bold())
+                        .tint(.white)
+                        .padding()
+                        .background(Color.blue)
+                        .clipShape(Circle())
+                        .shadow(radius: 4)
+                }
+                .padding()
             }
-            .navigationTitle("Minhas Rifas")
+            .navigationTitle("Raffle")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    NavigationLink(destination: AccountView()) {
-                        Image(systemName: "person.circle")
-                            .font(.title3)
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        showCreateRaffle = true
+                        openDrawer?()
                     } label: {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.title2)
-                            .foregroundStyle(.blue)
+                        Image(systemName: "line.3.horizontal")
+                            .font(.title3)
                     }
                 }
             }

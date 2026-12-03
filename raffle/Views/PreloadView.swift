@@ -8,7 +8,7 @@ public struct PreloadView: View {
     public var body: some View {
         Group {
             if viewModel.isReady {
-                HomeView()
+                MainContainerView()
             } else {
                 VStack(spacing: 20) {
                     Image(systemName: "ticket.fill")
