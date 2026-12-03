@@ -138,12 +138,16 @@ public class RaffleViewModel {
                 var ticket = tickets.first(where: { $0.ticketNumber == num }) ?? Ticket(ticketNumber: num, raffleId: currentRaffle.localId)
                 ticket.stPag = status
                 ticket.paid = isPaid
+                ticket.name = buyerName
+                ticket.phoneNumber = buyerPhone
+                ticket.email = buyerEmail
+                ticket.address = buyerAddress
                 LocalRepository.shared.saveTicket(ticket)
                 updatedList.append(ticket)
             }
 
             if currentRaffle.stCam == 1 { // Online
-                let body = BodyTicketsRequest(raffleId: currentRaffle.cdCam, tickets: updatedList)
+                let body = BodyTicketsRequest(traceOn: 0, tickets: updatedList)
                 _ = try await RemoteRepository.shared.saveTickets(token: "", bodyRequest: body)
             }
 
