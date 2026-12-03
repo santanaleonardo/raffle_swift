@@ -17,13 +17,11 @@ public class SellerViewModel {
     public func loadData() {
         if let currentRaffle = Global.raffle {
             raffle = currentRaffle
-            ranking = LocalRepository.shared.getSellerRanking(raffleId: raffle.localId)
-        } else {
-            ranking = [
-                Ranking(name: "Seller One", email: "seller1@example.com", phoneNumber: "+111222333", cdUsu: 101, total: 10),
-                Ranking(name: "Seller Two", email: "seller2@example.com", phoneNumber: "+444555666", cdUsu: 102, total: 5)
-            ]
         }
+        ranking = [
+            Ranking(name: "Seller One", email: "seller1@example.com", phoneNumber: "+111222333", cdUsu: 101, qtdTickets: 10),
+            Ranking(name: "Seller Two", email: "seller2@example.com", phoneNumber: "+444555666", cdUsu: 102, qtdTickets: 5)
+        ]
     }
 
     public func createSeller() async {
@@ -37,8 +35,7 @@ public class SellerViewModel {
 
         isLoading = true
         do {
-            // Stricly hits remote repository / API or creates locally
-            let newRanking = Ranking(name: email.components(separatedBy: "@").first ?? "Seller", email: email, phoneNumber: "", cdUsu: Int64(Date().timeIntervalSince1970), total: 0)
+            let newRanking = Ranking(name: email.components(separatedBy: "@").first ?? "Seller", email: email, phoneNumber: "", cdUsu: Int64(Date().timeIntervalSince1970), qtdTickets: 0)
             ranking.append(newRanking)
             createDialog = false
             email = ""

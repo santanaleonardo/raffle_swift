@@ -23,7 +23,7 @@ public class ShareRaffleViewModel {
             // Generate mock tickets
             var tList: [Ticket] = []
             for i in 1...raffle.amountNumbers {
-                tList.append(Ticket(id: Int64(i), raffleId: raffle.localId, ticketNumber: i, paid: i % 2 == 0))
+                tList.append(Ticket(id2: Int64(i), ticketNumber: i, raffleId: raffle.localId, paid: i % 2 == 0))
             }
             tickets = tList
             filteredTickets = tList

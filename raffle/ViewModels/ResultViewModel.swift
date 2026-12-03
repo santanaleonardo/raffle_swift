@@ -15,8 +15,8 @@ public class ResultViewModel {
         if let currentRaffle = Global.raffle {
             raffle = currentRaffle
             winners = [
-                Winner(id: 1, raffleId: raffle.localId, position: 1, ticketNumber: 45, buyerName: "John Doe"),
-                Winner(id: 2, raffleId: raffle.localId, position: 2, ticketNumber: 12, buyerName: "Jane Smith")
+                Winner(id: 1, ticketNumber: 45, raffleId: raffle.localId, position: 1),
+                Winner(id: 2, ticketNumber: 12, raffleId: raffle.localId, position: 2)
             ]
         }
         isLoading = false
@@ -25,7 +25,7 @@ public class ResultViewModel {
     public func drawWinners() {
         // Draw winning numbers
         winners = [
-            Winner(id: 1, raffleId: raffle.localId, position: 1, ticketNumber: Int.random(in: 1...100), buyerName: "Lucky Winner")
+            Winner(id: 1, ticketNumber: Int.random(in: 1...100), raffleId: raffle.localId, position: 1)
         ]
     }
 }
