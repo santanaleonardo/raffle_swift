@@ -42,6 +42,7 @@ public class AccountViewModel {
         errorEmail = nil
         errorPassword = nil
         errorMessage = nil
+        successMessage = nil
 
         guard !email.isEmpty else {
             errorEmail = "E-mail não informado"
@@ -62,17 +63,7 @@ public class AccountViewModel {
             email = ""
             password = ""
         } catch {
-            // Fallback for offline/local simulation if API is not running
-            if email.contains("@") && password.count >= 3 {
-                let user = User(cdUsu: 1, stUsu: 1, nome: "Usuário Local", email: email, token: "local_token", logged: true)
-                LocalRepository.shared.saveUser(user)
-                currentUser = user
-                successMessage = "Login realizado com sucesso!"
-                email = ""
-                password = ""
-            } else {
-                errorMessage = "Erro ao fazer login: \(error.localizedDescription)"
-            }
+            errorMessage = "Erro ao fazer login: \(error.localizedDescription)"
         }
         isLoading = false
     }
@@ -82,6 +73,7 @@ public class AccountViewModel {
         errorRegEmail = nil
         errorRegPassword = nil
         errorMessage = nil
+        successMessage = nil
 
         guard !name.isEmpty else {
             errorName = "Nome obrigatório"
@@ -112,16 +104,7 @@ public class AccountViewModel {
             regPassword = ""
             phoneNumber = ""
         } catch {
-            // Fallback for offline/local simulation
-            let newUser = User(cdUsu: 2, stUsu: 1, nome: name, email: regEmail, token: "local_token_reg", phoneNumber: phoneNumber, logged: true)
-            LocalRepository.shared.saveUser(newUser)
-            currentUser = newUser
-            successMessage = "Conta criada com sucesso!"
-            showRegisterSheet = false
-            name = ""
-            regEmail = ""
-            regPassword = ""
-            phoneNumber = ""
+            errorMessage = "Erro ao criar conta: \(error.localizedDescription)"
         }
         isLoading = false
     }

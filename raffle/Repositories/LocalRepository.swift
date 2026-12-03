@@ -13,7 +13,7 @@ public class LocalRepository {
     }
 
     private func loadInitialData() {
-        currentUser = User(cdUsu: 1, nome: "Organizador", email: "organizador@raffle.app", logged: true)
+        currentUser = nil // Start logged out by default
         raffles = [
             Raffle(
                 localId: 1,
