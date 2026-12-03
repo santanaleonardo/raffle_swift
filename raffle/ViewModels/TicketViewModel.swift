@@ -22,8 +22,8 @@ public class TicketViewModel {
             tickets = Global.tickets
         } else {
             tickets = [
-                Ticket(id: 1, raffleId: 1, ticketNumber: 1, paid: true, buyerName: "Alice"),
-                Ticket(id: 2, raffleId: 1, ticketNumber: 2, paid: false, buyerName: "Bob")
+                Ticket(id2: 1, ticketNumber: 1, raffleId: 1, paid: true, name: "Alice"),
+                Ticket(id2: 2, ticketNumber: 2, raffleId: 1, paid: false, name: "Bob")
             ]
         }
     }
