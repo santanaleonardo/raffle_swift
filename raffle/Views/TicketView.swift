@@ -8,9 +8,9 @@ public struct TicketView: View {
     public var body: some View {
         VStack(spacing: 16) {
             if viewModel.isLoading {
-                ProgressView("Carregando...")
+                ProgressView("Loading...")
             } else {
-                Text("Tela de Ticket")
+                Text("Tickets")
                     .font(.title2)
                     .bold()
 
@@ -22,7 +22,7 @@ public struct TicketView: View {
             }
         }
         .padding()
-        .navigationTitle("Ticket")
+        .navigationTitle("Tickets")
         .task {
             await viewModel.loadData()
         }
