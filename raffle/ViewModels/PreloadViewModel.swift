@@ -4,13 +4,20 @@ import Observation
 @Observable
 public class PreloadViewModel {
     public var isLoading: Bool = true
-    public var isReady: Bool = false
+    public var errorMessage: String? = nil
 
     public init() {}
 
-    public func checkAuth() async {
-        try? await Task.sleep(nanoseconds: 1_000_000_000)
-        isLoading = false
-        isReady = true
+    public func initializeApp(completion: @escaping () -> Void) {
+        isLoading = true
+        Task {
+            await Global.loadRemoveAds()
+            await RemoteConfigManager.shared.fetchAndCacheUrl()
+            try? await Task.sleep(nanoseconds: 1_000_000_000) // 1 second load
+            await MainActor.run {
+                isLoading = false
+                completion()
+            }
+        }
     }
 }

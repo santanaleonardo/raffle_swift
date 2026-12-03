@@ -5,29 +5,29 @@ import Observation
 public class HomeViewModel {
     public var raffles: [Raffle] = []
     public var isLoading: Bool = false
+    public var isRefreshing: Bool = false
     public var errorMessage: String? = nil
-    public var selectedFilterIndex: Int = 0 // 0: Todas, 1: Ativas, 2: Finalizadas
+    public var showDeleteAlert: Bool = true
+    public var showMarkedTicketsAlert: Bool = true
+    public var selectedFilter: Int = Constantes.filterAll
 
-    public init() {
-        Task { await loadRaffles() }
-    }
+    public init() {}
 
-    public func loadRaffles() async {
+    public func loadData() async {
         isLoading = true
         errorMessage = nil
-        try? await Task.sleep(nanoseconds: 200_000_000)
-        self.raffles = LocalRepository.shared.getRaffles()
+        raffles = LocalRepository.shared.getRaffles()
         isLoading = false
     }
 
-    public var filteredRaffles: [Raffle] {
-        switch selectedFilterIndex {
-        case 1:
-            return raffles.filter { item in item.stCam == 1 }
-        case 2:
-            return raffles.filter { item in item.stCam == 0 }
-        default:
-            return raffles
-        }
+    public func refresh() async {
+        isRefreshing = true
+        await loadData()
+        isRefreshing = false
+    }
+
+    public func deleteRaffle(localId: Int64) {
+        LocalRepository.shared.deleteRaffle(localId: localId)
+        raffles = LocalRepository.shared.getRaffles()
     }
 }

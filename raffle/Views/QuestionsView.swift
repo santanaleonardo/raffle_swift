@@ -1,23 +1,42 @@
 import SwiftUI
 
 public struct QuestionsView: View {
+    @State private var viewModel = QuestionsViewModel()
+    @Environment(\.dismiss) private var dismiss
+
     public init() {}
 
     public var body: some View {
-        List {
-            Section(header: Text("Frequently Asked Questions")) {
-                DisclosureGroup("How do I reserve a ticket?") {
-                    Text("Simply tap an available ticket on the grid and fill in your contact details.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+        NavigationStack {
+            List {
+                ForEach(Array(viewModel.questions.enumerated()), id: \.offset) { index, question in
+                    DisclosureGroup(
+                        isExpanded: Binding(
+                            get: { question.selected },
+                            set: { _ in viewModel.changeSelected(index: index) }
+                        )
+                    ) {
+                        Text(viewModel.questionAnswer(for: index))
+                            .font(.body)
+                            .foregroundColor(.secondary)
+                            .padding(.top, 4)
+                    } label: {
+                        Text(viewModel.questionTitle(for: index))
+                            .font(.headline)
+                            .foregroundColor(.primary)
+                    }
+                    .padding(.vertical, 4)
                 }
-                DisclosureGroup("How is the draw conducted?") {
-                    Text("The draw is conducted securely and randomly by the system.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+            }
+            .navigationTitle("Frequently Asked Questions")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Close") {
+                        dismiss()
+                    }
                 }
             }
         }
-        .navigationTitle("Help / FAQ")
     }
 }

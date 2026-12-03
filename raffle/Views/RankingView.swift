@@ -1,28 +1,55 @@
 import SwiftUI
 
 public struct RankingView: View {
+    @State private var viewModel = RankingViewModel()
+    @Environment(\.dismiss) private var dismiss
+
     public init() {}
 
     public var body: some View {
-        List {
-            Section(header: Text("Top Buyers")) {
-                HStack {
-                    Text("1. John Smith").bold()
-                    Spacer()
-                    Text("15 tickets").foregroundStyle(.secondary)
-                }
-                HStack {
-                    Text("2. Mary Jane").bold()
-                    Spacer()
-                    Text("10 tickets").foregroundStyle(.secondary)
-                }
-                HStack {
-                    Text("3. Carlos Souza").bold()
-                    Spacer()
-                    Text("8 tickets").foregroundStyle(.secondary)
+        NavigationStack {
+            Group {
+                if viewModel.isLoading {
+                    ProgressView("Loading ranking...")
+                } else if viewModel.ranking.isEmpty {
+                    ContentUnavailableView("No Buyers Yet", systemImage: "trophy", description: Text("Buyers ranking will appear here once tickets are sold."))
+                } else {
+                    List {
+                        ForEach(viewModel.ranking) { rank in
+                            HStack {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(rank.name.isEmpty ? "Anonymous Buyer" : rank.name)
+                                        .font(.headline)
+                                    if !rank.phoneNumber.isEmpty {
+                                        Text(rank.phoneNumber)
+                                            .font(.subheadline)
+                                            .foregroundColor(.secondary)
+                                    }
+                                }
+                                Spacer()
+                                VStack(alignment: .trailing, spacing: 4) {
+                                    Text("\(rank.total) tickets")
+                                        .font(.bold(.body)())
+                                        .foregroundColor(.accentColor)
+                                }
+                            }
+                            .padding(.vertical, 4)
+                        }
+                    }
                 }
             }
+            .navigationTitle("Buyer Ranking")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Close") {
+                        dismiss()
+                    }
+                }
+            }
+            .onAppear {
+                viewModel.loadData()
+            }
         }
-        .navigationTitle("Ranking")
     }
 }

@@ -2,35 +2,53 @@ import SwiftUI
 
 public struct ShareRaffleView: View {
     @State private var viewModel = ShareRaffleViewModel()
+    @Environment(\.dismiss) private var dismiss
+    @State private var showShareSheet: Bool = false
 
     public init() {}
 
     public var body: some View {
-        VStack(spacing: 16) {
-            if viewModel.isLoading {
-                ProgressView("Loading...")
-            } else {
-                Text("Share Raffle")
-                    .font(.title2)
-                    .bold()
+        NavigationStack {
+            Form {
+                Section("Share Message") {
+                    TextEditor(text: $viewModel.message)
+                        .frame(height: 120)
+                }
 
-                if let error = viewModel.errorMessage {
-                    Text(error)
-                        .foregroundStyle(.red)
-                        .font(.caption)
+                Section("Sharing Options") {
+                    Toggle("Include Draw Date", isOn: $viewModel.shareDrawDate)
+                    Toggle("Only Available Tickets", isOn: Binding(
+                        get: { viewModel.shareOnlAvailable },
+                        set: { viewModel.setShareOnlAvailable($0) }
+                    ))
+                }
+
+                Section("Preview Summary") {
+                    LabeledContent("Raffle Name", value: viewModel.raffle.name)
+                    LabeledContent("Ticket Price", value: "$\(viewModel.raffle.ticketPrice)")
+                    LabeledContent("Total Tickets", value: "\(viewModel.tickets.count)")
                 }
             }
+            .navigationTitle("Share Raffle")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") {
+                        dismiss()
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Share") {
+                        showShareSheet = true
+                    }
+                }
+            }
+            .onAppear {
+                viewModel.loadData()
+            }
+            .sheet(isPresented: $showShareSheet) {
+                ShareSheet(activityItems: [viewModel.message])
+            }
         }
-        .padding()
-        .navigationTitle("Share Raffle")
-        .task {
-            await viewModel.loadData()
-        }
-    }
-}
-
-#Preview {
-    NavigationStack {
-        ShareRaffleView()
     }
 }

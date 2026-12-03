@@ -3,140 +3,93 @@ import SwiftUI
 public struct HomeView: View {
     @State private var viewModel = HomeViewModel()
     @State private var showCreateRaffle = false
-    var openDrawer: (() -> Void)? = nil
+    @State private var selectedRaffleForDetail: Raffle? = nil
 
-    public init(openDrawer: (() -> Void)? = nil) {
-        self.openDrawer = openDrawer
-    }
+    public init() {}
 
     public var body: some View {
         NavigationStack {
-            ZStack(alignment: .bottomTrailing) {
-                VStack(spacing: 0) {
-                    if viewModel.isLoading {
-                        Spacer()
-                        ProgressView("Loading raffles...")
-                        Spacer()
-                    } else if viewModel.raffles.isEmpty {
-                        Spacer()
-                        VStack(spacing: 12) {
-                            Image(systemName: "ticket.fill")
-                                .font(.system(size: 60))
-                                .foregroundStyle(.gray.opacity(0.5))
-                            Text("No raffles found")
-                                .font(.headline)
-                                .foregroundStyle(.secondary)
-                            Text("Tap the + button to create your first raffle.")
-                                .font(.subheadline)
-                                .foregroundStyle(.tertiary)
-                                .multilineTextAlignment(.center)
-                                .padding(.horizontal)
-                        }
-                        Spacer()
-                    } else {
-                        List {
-                            ForEach(viewModel.raffles) { raffle in
-                                NavigationLink(destination: RaffleView()) {
-                                    RaffleCardRow(raffle: raffle)
+            ZStack {
+                if viewModel.isLoading {
+                    ProgressView("Loading raffles...")
+                } else if viewModel.raffles.isEmpty {
+                    ContentUnavailableView(
+                        "No Raffles Found",
+                        systemImage: "ticket",
+                        description: Text("Tap the '+' button to create your first raffle.")
+                    )
+                } else {
+                    List {
+                        ForEach(viewModel.raffles) { raffle in
+                            Button {
+                                Global.raffle = raffle
+                                selectedRaffleForDetail = raffle
+                            } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    HStack {
+                                        Text(raffle.name)
+                                            .font(.headline)
+                                            .foregroundColor(.primary)
+                                        Spacer()
+                                        Text("$\(raffle.ticketPrice)")
+                                            .font(.subheadline)
+                                            .bold()
+                                            .foregroundColor(.accentColor)
+                                    }
+                                    if !raffle.description.isEmpty {
+                                        Text(raffle.description)
+                                            .font(.subheadline)
+                                            .foregroundColor(.secondary)
+                                            .lineLimit(2)
+                                    }
+                                    HStack {
+                                        Label("Draw: \(raffle.drawDate)", systemImage: "calendar")
+                                            .font(.caption)
+                                            .foregroundColor(.secondary)
+                                        Spacer()
+                                        Text("\(raffle.amountNumbers) numbers")
+                                            .font(.caption)
+                                            .foregroundColor(.secondary)
+                                    }
                                 }
+                                .padding(.vertical, 4)
                             }
                         }
-                        .listStyle(.insetGrouped)
-                        .refreshable {
-                            await viewModel.loadRaffles()
+                        .onDelete { indexSet in
+                            for index in indexSet {
+                                let raffle = viewModel.raffles[index]
+                                viewModel.deleteRaffle(localId: raffle.localId)
+                            }
                         }
                     }
-                }
-
-                // Floating Action Button (+)
-                Button {
-                    showCreateRaffle = true
-                } label: {
-                    Image(systemName: "plus")
-                        .font(.title.bold())
-                        .tint(.white)
-                        .padding()
-                        .background(Color.blue)
-                        .clipShape(Circle())
-                        .shadow(radius: 4)
-                }
-                .padding()
-            }
-            .navigationTitle("Raffle")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        openDrawer?()
-                    } label: {
-                        Image(systemName: "line.3.horizontal")
-                            .font(.title3)
+                    .refreshable {
+                        await viewModel.refresh()
                     }
                 }
             }
-            .sheet(isPresented: $showCreateRaffle) {
-                NavigationStack {
-                    CreateRaffleView()
+            .navigationTitle("My Raffles")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showCreateRaffle = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
                 }
             }
-        }
-        .task {
-            await viewModel.loadRaffles()
-        }
-    }
-}
-
-struct RaffleCardRow: View {
-    let raffle: Raffle
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text(raffle.name)
-                    .font(.headline)
-                    .bold()
-                Spacer()
-                StatusBadge(stCam: raffle.stCam)
+            .sheet(isPresented: $showCreateRaffle, onDismiss: {
+                Task { await viewModel.loadData() }
+            }) {
+                CreateRaffleView()
             }
-
-            if let desc = raffle.description, !desc.isEmpty {
-                Text(desc)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+            .sheet(item: $selectedRaffleForDetail, onDismiss: {
+                Task { await viewModel.loadData() }
+            }) { raffle in
+                RaffleView()
             }
-
-            HStack {
-                Label("\(raffle.amountNumbers) tickets", systemImage: "number")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-
-                Spacer()
-
-                Text(raffle.formatTicketPrice())
-                    .font(.callout)
-                    .bold()
-                    .foregroundStyle(.green)
+            .task {
+                await viewModel.loadData()
             }
         }
-        .padding(.vertical, 4)
     }
-}
-
-struct StatusBadge: View {
-    let stCam: Int
-
-    var body: some View {
-        Text(stCam == 1 ? "Active" : "Finished")
-            .font(.caption2)
-            .bold()
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(stCam == 1 ? Color.blue.opacity(0.15) : Color.gray.opacity(0.15))
-            .foregroundStyle(stCam == 1 ? Color.blue : Color.gray)
-            .clipShape(Capsule())
-    }
-}
-
-#Preview {
-    HomeView()
 }
