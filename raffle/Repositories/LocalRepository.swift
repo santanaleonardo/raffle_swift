@@ -8,41 +8,7 @@ public class LocalRepository {
     private var ticketsMap: [Int64: [Ticket]] = [:]
     private var currentUser: User? = nil
 
-    private init() {
-        loadInitialData()
-    }
-
-    private func loadInitialData() {
-        currentUser = nil // Start logged out by default
-        raffles = [
-            Raffle(
-                localId: 1,
-                cdCam: 101,
-                name: "Ação do iPhone 15 Pro",
-                amountNumbers: 100,
-                drawDate: "2026-12-25",
-                ticketPrice: 10.0,
-                pixKey: "pix@raffle.app",
-                drawnNumbers: 45,
-                sync: true,
-                stCam: 1,
-                description: "Rifa beneficente de fim de ano"
-            ),
-            Raffle(
-                localId: 2,
-                cdCam: 102,
-                name: "Rifa do Play Station 5",
-                amountNumbers: 500,
-                drawDate: "2026-12-31",
-                ticketPrice: 5.0,
-                pixKey: "ps5@raffle.app",
-                drawnNumbers: 120,
-                sync: false,
-                stCam: 1,
-                description: "Concorra a um PS5 novinho"
-            )
-        ]
-    }
+    private init() {}
 
     public func saveUser(_ user: User) {
         self.currentUser = user
