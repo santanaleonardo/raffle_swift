@@ -33,7 +33,7 @@ public class CreateRaffleViewModel {
         isLoading = true
         let newRaffle = Raffle(
             localId: Int64(Date().timeIntervalSince1970),
-            cdCam: Int.random(in: 1000...9999),
+            cdCam: Int64(Int.random(in: 1000...9999)),
             name: name,
             amountNumbers: amountNumbers,
             drawDate: drawDate,
