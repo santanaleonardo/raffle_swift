@@ -28,7 +28,7 @@ public struct RankingView: View {
                                 }
                                 Spacer()
                                 VStack(alignment: .trailing, spacing: 4) {
-                                    Text("\(rank.total) tickets")
+                                    Text("\(rank.qtdTickets) tickets")
                                         .font(.bold(.body)())
                                         .foregroundColor(.accentColor)
                                 }
