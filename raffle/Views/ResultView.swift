@@ -23,9 +23,6 @@ public struct ResultView: View {
                                         VStack(alignment: .leading, spacing: 4) {
                                             Text("Position #\(winner.position)")
                                                 .font(.headline)
-                                            Text(winner.buyerName.isEmpty ? "Winner" : winner.buyerName)
-                                                .font(.subheadline)
-                                                .foregroundColor(.secondary)
                                         }
                                         Spacer()
                                         Text("Ticket #\(winner.ticketNumber)")

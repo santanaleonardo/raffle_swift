@@ -20,9 +20,11 @@ public struct SellerView: View {
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(seller.name)
                                             .font(.headline)
-                                        Text(seller.email)
-                                            .font(.subheadline)
-                                            .foregroundColor(.secondary)
+                                        if let email = seller.email, !email.isEmpty {
+                                            Text(email)
+                                                .font(.subheadline)
+                                                .foregroundColor(.secondary)
+                                        }
                                     }
                                     Spacer()
                                     Button(role: .destructive) {
