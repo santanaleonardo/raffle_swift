@@ -10,23 +10,131 @@ public struct AccountView: View {
 
     public var body: some View {
         NavigationStack {
-            VStack(spacing: 16) {
+            ZStack {
                 if viewModel.isLoading {
                     ProgressView("Carregando...")
-                } else {
-                    Text("Tela de Account")
-                        .font(.title2)
-                        .bold()
+                } else if let user = viewModel.currentUser, user.isLogged {
+                    // Logged In Profile View
+                    List {
+                        Section {
+                            HStack(spacing: 16) {
+                                Image(systemName: "person.circle.fill")
+                                    .font(.system(size: 60))
+                                    .foregroundStyle(.blue)
 
-                    if let error = viewModel.errorMessage {
-                        Text(error)
-                            .foregroundStyle(.red)
-                            .font(.caption)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(user.nome)
+                                        .font(.headline)
+                                    Text(user.email)
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                    if let phone = user.phoneNumber, !phone.isEmpty {
+                                        Text(phone)
+                                            .font(.caption)
+                                            .foregroundStyle(.tertiary)
+                                    }
+                                }
+                            }
+                            .padding(.vertical, 8)
+                        }
+
+                        Section("Opções") {
+                            Button {
+                                // Action / Navigation
+                            } label: {
+                                Label("Minhas Rifas", systemImage: "ticket")
+                            }
+                            Button {
+                                // Action / Navigation
+                            } label: {
+                                Label("Configurações", systemImage: "gear")
+                            }
+                        }
+
+                        Section {
+                            Button(role: .destructive) {
+                                viewModel.logout()
+                            } label: {
+                                Label("Sair da Conta", systemImage: "arrow.right.square")
+                            }
+                        }
+                    }
+                } else {
+                    // Login Form View
+                    ScrollView {
+                        VStack(spacing: 20) {
+                            Image(systemName: "ticket.fill")
+                                .font(.system(size: 70))
+                                .foregroundStyle(.blue)
+                                .padding(.top, 40)
+
+                            Text("Bem-vindo ao Raffle")
+                                .font(.title2)
+                                .bold()
+
+                            VStack(spacing: 16) {
+                                TextField("E-mail", text: $viewModel.email)
+                                    .keyboardType(.emailAddress)
+                                    .autocapitalization(.none)
+                                    .padding()
+                                    .background(Color(.systemGray6))
+                                    .cornerRadius(10)
+                                if let err = viewModel.errorEmail {
+                                    Text(err).font(.caption).foregroundStyle(.red)
+                                }
+
+                                SecureField("Senha", text: $viewModel.password)
+                                    .padding()
+                                    .background(Color(.systemGray6))
+                                    .cornerRadius(10)
+                                if let err = viewModel.errorPassword {
+                                    Text(err).font(.caption).foregroundStyle(.red)
+                                }
+
+                                if let err = viewModel.errorMessage {
+                                    Text(err)
+                                        .font(.subheadline)
+                                        .foregroundStyle(.red)
+                                        .multilineTextAlignment(.center)
+                                }
+
+                                if let msg = viewModel.successMessage {
+                                    Text(msg)
+                                        .font(.subheadline)
+                                        .foregroundStyle(.green)
+                                        .multilineTextAlignment(.center)
+                                }
+
+                                Button {
+                                    Task {
+                                        await viewModel.login()
+                                    }
+                                } label: {
+                                    Text("Entrar")
+                                        .font(.headline)
+                                        .frame(maxWidth: .infinity)
+                                        .padding()
+                                        .background(Color.blue)
+                                        .foregroundStyle(.white)
+                                        .cornerRadius(10)
+                                }
+                                .padding(.top, 8)
+
+                                Button {
+                                    viewModel.showRegisterSheet = true
+                                } label: {
+                                    Text("Não tem uma conta? **Cadastre-se**")
+                                        .font(.subheadline)
+                                        .foregroundStyle(.blue)
+                                }
+                                .padding(.top, 8)
+                            }
+                            .padding(.horizontal, 24)
+                        }
                     }
                 }
             }
-            .padding()
-            .navigationTitle("Account")
+            .navigationTitle("Minha Conta")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
@@ -37,8 +145,65 @@ public struct AccountView: View {
                     }
                 }
             }
+            .sheet(isPresented: $viewModel.showRegisterSheet) {
+                NavigationStack {
+                    RegisterView(viewModel: viewModel)
+                }
+            }
             .task {
                 await viewModel.loadData()
+            }
+        }
+    }
+}
+
+struct RegisterView: View {
+    @Bindable var viewModel: AccountViewModel
+    @Environment(\.dismiss) var dismiss
+
+    var body: some View {
+        Form {
+            Section("Informações Pessoais") {
+                TextField("Nome Completo", text: $viewModel.name)
+                if let err = viewModel.errorName {
+                    Text(err).font(.caption).foregroundStyle(.red)
+                }
+
+                TextField("E-mail", text: $viewModel.regEmail)
+                    .keyboardType(.emailAddress)
+                    .autocapitalization(.none)
+                if let err = viewModel.errorRegEmail {
+                    Text(err).font(.caption).foregroundStyle(.red)
+                }
+
+                SecureField("Senha (mín. 6 caracteres)", text: $viewModel.regPassword)
+                if let err = viewModel.errorRegPassword {
+                    Text(err).font(.caption).foregroundStyle(.red)
+                }
+
+                TextField("Telefone / WhatsApp", text: $viewModel.phoneNumber)
+                    .keyboardType(.phonePad)
+            }
+
+            Section {
+                Button {
+                    Task {
+                        await viewModel.createAccount()
+                    }
+                } label: {
+                    Text("Criar Conta")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 4)
+                }
+            }
+        }
+        .navigationTitle("Criar Conta")
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancelar") {
+                    dismiss()
+                }
             }
         }
     }
