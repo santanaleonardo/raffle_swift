@@ -8,9 +8,9 @@ public struct ShareRaffleView: View {
     public var body: some View {
         VStack(spacing: 16) {
             if viewModel.isLoading {
-                ProgressView("Carregando...")
+                ProgressView("Loading...")
             } else {
-                Text("Tela de ShareRaffle")
+                Text("Share Raffle")
                     .font(.title2)
                     .bold()
 
@@ -22,7 +22,7 @@ public struct ShareRaffleView: View {
             }
         }
         .padding()
-        .navigationTitle("ShareRaffle")
+        .navigationTitle("Share Raffle")
         .task {
             await viewModel.loadData()
         }

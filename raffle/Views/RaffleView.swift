@@ -8,9 +8,9 @@ public struct RaffleView: View {
     public var body: some View {
         VStack(spacing: 16) {
             if viewModel.isLoading {
-                ProgressView("Carregando...")
+                ProgressView("Loading...")
             } else {
-                Text("Tela de Raffle")
+                Text("Raffle Details")
                     .font(.title2)
                     .bold()
 

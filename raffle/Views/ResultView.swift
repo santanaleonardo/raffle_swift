@@ -10,25 +10,25 @@ public struct ResultView: View {
                 .foregroundStyle(.yellow)
                 .padding()
 
-            Text("Sorteio Realizado!")
+            Text("Draw Completed!")
                 .font(.title)
                 .bold()
 
             List {
-                Section(header: Text("Ganhadores Oficiais")) {
+                Section(header: Text("Official Winners")) {
                     HStack {
-                        Text("1º Prêmio").bold()
+                        Text("1st Prize").bold()
                         Spacer()
-                        Text("Bilhete #45 - João Silva")
+                        Text("Ticket #45 - John Smith")
                     }
                     HStack {
-                        Text("2º Prêmio").bold()
+                        Text("2nd Prize").bold()
                         Spacer()
-                        Text("Bilhete #12 - Maria Santos")
+                        Text("Ticket #12 - Mary Jane")
                     }
                 }
             }
         }
-        .navigationTitle("Resultado do Sorteio")
+        .navigationTitle("Draw Result")
     }
 }

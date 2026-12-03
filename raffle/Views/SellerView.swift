@@ -8,19 +8,19 @@ public struct SellerView: View {
 
     public var body: some View {
         Form {
-            Section(header: Text("Adicionar Vendedor")) {
-                TextField("Nome", text: $sellerName)
-                TextField("E-mail", text: $sellerEmail)
+            Section(header: Text("Add Seller")) {
+                TextField("Name", text: $sellerName)
+                TextField("Email", text: $sellerEmail)
                     .keyboardType(.emailAddress)
-                Button("Cadastrar Vendedor") {
-                    print("Vendedor cadastrado")
+                Button("Register Seller") {
+                    print("Seller registered")
                 }
             }
 
-            Section(header: Text("Vendedores Cadastrados")) {
-                Text("Carlos Vendedor (carlos@email.com)")
+            Section(header: Text("Registered Sellers")) {
+                Text("Carlos Seller (carlos@email.com)")
             }
         }
-        .navigationTitle("Vendedores")
+        .navigationTitle("Sellers")
     }
 }

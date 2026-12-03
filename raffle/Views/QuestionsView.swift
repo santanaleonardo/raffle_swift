@@ -5,19 +5,19 @@ public struct QuestionsView: View {
 
     public var body: some View {
         List {
-            Section(header: Text("Dúvidas Frequentes")) {
-                DisclosureGroup("Como faço para reservar um bilhete?") {
-                    Text("Basta tocar em um bilhete disponível na grade e preencher seus dados de contato.")
+            Section(header: Text("Frequently Asked Questions")) {
+                DisclosureGroup("How do I reserve a ticket?") {
+                    Text("Simply tap an available ticket on the grid and fill in your contact details.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
-                DisclosureGroup("Como é feito o sorteio?") {
-                    Text("O sorteio é realizado de forma 100% segura e aleatória pelo sistema.")
+                DisclosureGroup("How is the draw conducted?") {
+                    Text("The draw is conducted securely and randomly by the system.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
             }
         }
-        .navigationTitle("Ajuda / Dúvidas")
+        .navigationTitle("Help / FAQ")
     }
 }

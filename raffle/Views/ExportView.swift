@@ -9,18 +9,18 @@ public struct ExportView: View {
                 .font(.system(size: 70))
                 .foregroundStyle(.blue)
 
-            Text("Exportar Relatórios")
+            Text("Export Reports")
                 .font(.title2)
                 .bold()
 
-            Text("Baixe a lista completa de bilhetes vendidos e compradores em formato compatível com Excel ou PDF.")
+            Text("Download the complete list of sold tickets and buyers in Excel or PDF compatible format.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
 
-            Button(action: { print("Exportando Excel...") }) {
-                Label("Exportar para Excel (.csv)", systemImage: "tablecells")
+            Button(action: { print("Exporting Excel...") }) {
+                Label("Export to Excel (.csv)", systemImage: "tablecells")
                     .frame(maxWidth: .infinity)
                     .padding()
                     .background(Color.green)
@@ -29,8 +29,8 @@ public struct ExportView: View {
             }
             .padding(.horizontal)
 
-            Button(action: { print("Exportando PDF...") }) {
-                Label("Exportar Relatório PDF", systemImage: "doc.pdf")
+            Button(action: { print("Exporting PDF...") }) {
+                Label("Export PDF Report", systemImage: "doc.pdf")
                     .frame(maxWidth: .infinity)
                     .padding()
                     .background(Color.red)
@@ -42,6 +42,6 @@ public struct ExportView: View {
             Spacer()
         }
         .padding(.top, 40)
-        .navigationTitle("Exportar")
+        .navigationTitle("Export")
     }
 }
