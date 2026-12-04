@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Definição de Tema, Cores e Tipografia do App Raffle em Swift
+/// Theme, Colors, and Typography definition for the Raffle App in Swift
 enum Theme {
     static let primaryColor = Color.blue
     static let accentColor = Color.orange

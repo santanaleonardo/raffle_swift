@@ -9,11 +9,11 @@ public class AdManager: ObservableObject {
     private init() {}
 
     public func loadInterstitialAd() {
-        // Integração do Google Mobile Ads SDK (GADInterstitialAd)
-        print("Carregando anúncio intersticial...")
+        // Integration with Google Mobile Ads SDK (GADInterstitialAd)
+        print("Loading interstitial ad...")
     }
 
     public func showInterstitialAd() {
-        print("Exibindo anúncio intersticial...")
+        print("Showing interstitial ad...")
     }
 }

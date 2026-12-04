@@ -20,12 +20,12 @@ public class CreateRaffleViewModel {
         successMessage = nil
 
         guard !name.isEmpty else {
-            errorMessage = "Raffle name is required."
+            errorMessage = String(localized: "Raffle name is required.")
             completion(false)
             return
         }
         guard amountNumbers > 0 else {
-            errorMessage = "Amount of numbers must be greater than zero."
+            errorMessage = String(localized: "Amount of numbers must be greater than zero.")
             completion(false)
             return
         }
@@ -47,7 +47,7 @@ public class CreateRaffleViewModel {
 
         LocalRepository.shared.addRaffle(newRaffle)
         isLoading = false
-        successMessage = "Raffle created successfully!"
+        successMessage = String(localized: "Raffle created successfully!")
         completion(true)
     }
 }

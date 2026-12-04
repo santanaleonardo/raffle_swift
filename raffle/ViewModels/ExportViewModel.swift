@@ -33,14 +33,14 @@ public class ExportViewModel {
                 try csvContent.write(to: url, atomically: true, encoding: .utf8)
                 DispatchQueue.main.async {
                     self.isGeneratingExcel = false
-                    self.successMessage = "Report generated successfully!"
+                    self.successMessage = String(localized: "Report generated successfully!")
                     completion(url)
                 }
             } catch {
                 DispatchQueue.main.async {
                     self.isGeneratingExcel = false
                     self.isError = true
-                    self.errorMessage = "Failed to generate report: \(error.localizedDescription)"
+                    self.errorMessage = String(localized: "Failed to generate report: \(error.localizedDescription)")
                     completion(nil)
                 }
             }

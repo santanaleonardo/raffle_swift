@@ -29,7 +29,7 @@ public class SellerViewModel {
         successMessage = nil
 
         guard !email.isEmpty, Aux.isValidEmail(email) else {
-            errorEmail = "Please enter a valid e-mail address."
+            errorEmail = String(localized: "Please enter a valid e-mail address.")
             return
         }
 
@@ -38,7 +38,7 @@ public class SellerViewModel {
         ranking.append(newRanking)
         createDialog = false
         email = ""
-        successMessage = "Seller added successfully!"
+        successMessage = String(localized: "Seller added successfully!")
         isLoading = false
     }
 
@@ -47,7 +47,7 @@ public class SellerViewModel {
         isLoading = true
         ranking.removeAll { $0.cdUsu == deleteTarget.cdUsu }
         deleteRanking = nil
-        successMessage = "Seller removed successfully."
+        successMessage = String(localized: "Seller removed successfully.")
         isLoading = false
     }
 }

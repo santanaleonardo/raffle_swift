@@ -119,7 +119,7 @@ public class RaffleViewModel {
     public func reserveSelectedTickets() async {
         guard !selectedTicketNumbers.isEmpty else { return }
         guard !buyerName.isEmpty else {
-            errorMessage = "Please enter buyer name"
+            errorMessage = String(localized: "Please enter buyer name")
             return
         }
 
@@ -155,7 +155,7 @@ public class RaffleViewModel {
             self.tickets = LocalRepository.shared.getTickets(for: currentRaffle.localId)
             filterTickets()
 
-            successMessage = "Tickets reserved successfully!"
+            successMessage = String(localized: "Tickets reserved successfully!")
             selectedTicketNumbers.removeAll()
             buyerName = ""
             buyerEmail = ""
@@ -163,7 +163,7 @@ public class RaffleViewModel {
             buyerAddress = ""
             showReservationSheet = false
         } catch {
-            errorMessage = "Failed to save tickets: \(error.localizedDescription)"
+            errorMessage = String(localized: "Failed to save tickets: \(error.localizedDescription)")
         }
 
         isSaving = false
