@@ -23,45 +23,49 @@ public struct Aux {
     }
 
     public static func getMessage(_ key: String) -> String {
+        let localized = String(localized: String.LocalizationValue(key))
+        if localized != key {
+            return localized
+        }
         switch key {
         case Constantes.emailInvalido:
-            return "Invalid e-mail address."
+            return String(localized: "Invalid e-mail address.")
         case Constantes.emailJaCadastrado, Constantes.emailJaUtilizado:
-            return "This e-mail is already registered."
+            return String(localized: "This e-mail is already registered.")
         case Constantes.emailNaoInformado:
-            return "E-mail not provided."
+            return String(localized: "E-mail not provided.")
         case Constantes.senhaNaoInformada:
-            return "Password not provided."
+            return String(localized: "Password not provided.")
         case Constantes.emailNaoCadastrado:
-            return "E-mail not found."
+            return String(localized: "E-mail not found.")
         case Constantes.usuarioBloqueado:
-            return "User is blocked."
+            return String(localized: "User is blocked.")
         case Constantes.senhaInvalida:
-            return "Invalid password."
+            return String(localized: "Invalid password.")
         case Constantes.erroLogin:
-            return "Login error. Please check your credentials."
+            return String(localized: "Login error. Please check your credentials.")
         case Constantes.ticketsJaReservados:
-            return "Some tickets are already reserved."
+            return String(localized: "Some tickets are already reserved.")
         case Constantes.numeroJaCancelado:
-            return "Ticket number already canceled."
+            return String(localized: "Ticket number already canceled.")
         case Constantes.unknownHostException:
-            return "Network error. Please check your internet connection."
+            return String(localized: "Network error. Please check your internet connection.")
         case Constantes.emailObrigatorioMp:
-            return "E-mail is required for payment."
+            return String(localized: "E-mail is required for payment.")
         case Constantes.erroAoCriarPagamento:
-            return "Error creating payment."
+            return String(localized: "Error creating payment.")
         case Constantes.ticketsReservadosOnline:
-            return "Tickets reserved online."
+            return String(localized: "Tickets reserved online.")
         case Constantes.campanhaOnlineComTicketsReservados:
-            return "Online raffle with reserved tickets cannot be modified."
+            return String(localized: "Online raffle with reserved tickets cannot be modified.")
         case Constantes.ticketsComPagamentoPending:
-            return "Tickets with pending payment."
+            return String(localized: "Tickets with pending payment.")
         case Constantes.campanhaNaoEncontrada:
-            return "Raffle not found."
+            return String(localized: "Raffle not found.")
         case Constantes.ticketsNaoAutorizados:
-            return "Unauthorized tickets."
+            return String(localized: "Unauthorized tickets.")
         default:
-            return key.isEmpty ? "An unexpected error occurred." : key
+            return key.isEmpty ? String(localized: "An unexpected error occurred.") : key
         }
     }
 

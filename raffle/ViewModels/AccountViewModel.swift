@@ -57,11 +57,11 @@ public class AccountViewModel {
         successMessage = nil
 
         guard !email.isEmpty else {
-            errorEmail = "E-mail não informado"
+            errorEmail = Aux.getMessage(Constantes.emailNaoInformado)
             return
         }
         guard !password.isEmpty else {
-            errorPassword = "Senha não informada"
+            errorPassword = Aux.getMessage(Constantes.senhaNaoInformada)
             return
         }
 
@@ -72,11 +72,11 @@ public class AccountViewModel {
             let user = try await RemoteRepository.shared.login(token: "", loginInfo: loginInfo)
             LocalRepository.shared.saveUser(user)
             currentUser = user
-            successMessage = "Login realizado com sucesso!"
+            successMessage = String(localized: "Login successful!")
             email = ""
             password = ""
         } catch {
-            errorMessage = "Falha no login. Verifique suas credenciais: \(error.localizedDescription)"
+            errorMessage = String(localized: "Login failed. Please check your credentials: \(error.localizedDescription)")
         }
         isLoading = false
     }
@@ -89,15 +89,15 @@ public class AccountViewModel {
         successMessage = nil
 
         guard !name.isEmpty else {
-            errorName = "Nome obrigatório"
+            errorName = String(localized: "Name is required")
             return
         }
         guard !regEmail.isEmpty else {
-            errorRegEmail = "E-mail obrigatório"
+            errorRegEmail = Aux.getMessage(Constantes.emailNaoInformado)
             return
         }
         guard !regPassword.isEmpty, regPassword.count >= 6 else {
-            errorRegPassword = "A senha deve ter pelo menos 6 caracteres"
+            errorRegPassword = String(localized: "Password must be at least 6 characters")
             return
         }
 
@@ -111,14 +111,14 @@ public class AccountViewModel {
             let createdUser = try await RemoteRepository.shared.createAccount(token: "", user: newUser)
             LocalRepository.shared.saveUser(createdUser)
             currentUser = createdUser
-            successMessage = "Conta criada com sucesso!"
+            successMessage = String(localized: "Account created successfully!")
             showRegisterSheet = false
             name = ""
             regEmail = ""
             regPassword = ""
             phoneNumber = ""
         } catch {
-            errorMessage = "Erro ao criar conta: \(error.localizedDescription)"
+            errorMessage = String(localized: "Failed to create account: \(error.localizedDescription)")
         }
         isLoading = false
     }
@@ -142,23 +142,23 @@ public class AccountViewModel {
             let resultUser = try await RemoteRepository.shared.updateAccount(token: token, user: updatedUser)
             LocalRepository.shared.saveUser(resultUser)
             currentUser = resultUser
-            successMessage = "Conta atualizada com sucesso!"
+            successMessage = String(localized: "Account updated successfully!")
             showEditProfileSheet = false
             newPassword = ""
         } catch {
-            errorMessage = "Erro ao atualizar conta: \(error.localizedDescription)"
+            errorMessage = String(localized: "Failed to update account: \(error.localizedDescription)")
         }
         isLoading = false
     }
 
     public func recoverPassword() {
         // Feature parity: password recovery request
-        successMessage = "Instruções de recuperação enviadas para o seu e-mail."
+        successMessage = String(localized: "Password recovery instructions sent to your e-mail.")
     }
 
     public func logout() {
         LocalRepository.shared.clearUser()
         currentUser = nil
-        successMessage = "Sessão encerrada."
+        successMessage = String(localized: "Logged out successfully.")
     }
 }
