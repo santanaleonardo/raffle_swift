@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Definição de Tema, Cores e Tipografia do App Raffle em Swift
 enum Theme {

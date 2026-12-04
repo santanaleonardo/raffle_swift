@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 public struct MainContainerView: View {
     @State private var selectedTab: AppTab = .home

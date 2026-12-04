@@ -18,7 +18,7 @@ public class ShareRaffleViewModel {
     public func loadData() {
         if let currentRaffle = Global.raffle {
             raffle = currentRaffle
-            message = "Participate in '\(raffle.name)' for only $\(raffle.ticketPrice) per ticket! Pix Key: \(raffle.pixKey)"
+            message = "Participate in '\(raffle.name)' for only $\(raffle.ticketPrice) per ticket! Pix Key: \(raffle.pixKey ?? "")"
 
             // Generate mock tickets
             var tList: [Ticket] = []

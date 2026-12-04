@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 public struct PreloadView: View {
     @State private var viewModel = PreloadViewModel()

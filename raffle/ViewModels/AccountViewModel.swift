@@ -138,7 +138,7 @@ public class AccountViewModel {
                 updatedUser.password = newPassword
             }
 
-            let token = "${Constantes.initToken} \(user.token)"
+            let token = "\(Constantes.initToken) \(user.token)"
             let resultUser = try await RemoteRepository.shared.updateAccount(token: token, user: updatedUser)
             LocalRepository.shared.saveUser(resultUser)
             currentUser = resultUser

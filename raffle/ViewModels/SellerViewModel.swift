@@ -34,15 +34,11 @@ public class SellerViewModel {
         }
 
         isLoading = true
-        do {
-            let newRanking = Ranking(name: email.components(separatedBy: "@").first ?? "Seller", email: email, phoneNumber: "", cdUsu: Int64(Date().timeIntervalSince1970), qtdTickets: 0)
-            ranking.append(newRanking)
-            createDialog = false
-            email = ""
-            successMessage = "Seller added successfully!"
-        } catch {
-            errorEmail = "Failed to add seller: \(error.localizedDescription)"
-        }
+        let newRanking = Ranking(name: email.components(separatedBy: "@").first ?? "Seller", email: email, phoneNumber: "", cdUsu: Int64(Date().timeIntervalSince1970), qtdTickets: 0)
+        ranking.append(newRanking)
+        createDialog = false
+        email = ""
+        successMessage = "Seller added successfully!"
         isLoading = false
     }
 
